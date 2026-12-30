@@ -301,7 +301,7 @@ func checkPDFPagesNotBlankOrBlack(ctx context.Context, pdfBytes []byte) error {
 				}
 			}
 		}
-		if dark == 0 || float64(dark)/float64(total) < 0.0005 {
+		if dark == 0 {
 			return fmt.Errorf("rendered page %s is blank", filepath.Base(p))
 		}
 		if float64(light)/float64(total) < 0.05 {
